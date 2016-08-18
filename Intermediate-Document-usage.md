@@ -50,3 +50,11 @@ let data: [UInt8] = document.bytes
 
 let documentClone = Document(data: data)
 ```
+
+Or if we want to convert this Document to MongoDB Extended JSON:
+
+```swift
+let jsonString = document.makeExtendedJSON()
+```
+
+If you receive a Document and instantiate it with `Document(data: ...)` it's not validated yet. You can do this explicitly by calling `document.validate()`.
