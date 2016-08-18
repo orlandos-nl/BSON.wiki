@@ -47,3 +47,5 @@ var document1: Document = []
 var document2 = [] as Document
 var document3 = [:] as Document
 ```
+
+[[Now, let's create a Document|Using-BSON]]
