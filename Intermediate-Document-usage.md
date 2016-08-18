@@ -1,0 +1,36 @@
+So now we're creating a new Array Document containing the numbers 1-10 like this:
+
+```swift
+var document: Document = [
+    1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+]
+```
+
+If we want to append a new value to this array we can use it to append new values:
+
+```swift
+document.append(11)
+document.append(12)
+document.append(13)
+document.append(14)
+document.append(15)
+```
+
+or
+
+```swift
+document += [11, 12, 13, 14, 15]
+```
+
+---
+
+Let's loop over our key-value pairs:
+
+```swift
+for (key, value) in document {
+    print("key: \(key)")
+    print("value: \(value)")
+}
+```
+
+In an Array we'll have the key counting up from 0 and up. And in a Dictionary Document we'll see the keys as normal String names like "username", "_id" and "age".
