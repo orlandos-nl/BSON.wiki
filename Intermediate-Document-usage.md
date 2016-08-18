@@ -6,7 +6,7 @@ var document: Document = [
 ]
 ```
 
-If we want to append a new value to this array we can use it to append new values:
+If we want to append a new value to this array we can do it like this:
 
 ```swift
 document.append(11)
@@ -22,6 +22,12 @@ or
 document += [11, 12, 13, 14, 15]
 ```
 
+Or if we want to append values to the Document as a Dictionary:
+
+```swift
+document.append(42, forKey: "universe")
+```
+
 ---
 
 Let's loop over our key-value pairs:
@@ -33,4 +39,14 @@ for (key, value) in document {
 }
 ```
 
-In an Array we'll have the key counting up from 0 and up. And in a Dictionary Document we'll see the keys as normal String names like "username", "_id" and "age".
+In an Array we'll have the key counting up from 0 and up. And in a Dictionary Document we'll see the keys as normal String names like `username`, `_id` and `age`.
+
+---
+
+Now say that we want to convert this Document to binary for storage or transfer over a socket we can take it's bytes:
+
+```swift
+let data: [UInt8] = document.bytes
+
+let documentClone = Document(data: data)
+```
