@@ -55,3 +55,5 @@ Notice above that we are using a `prefix operator`, namely `~`. This is used to 
 The reason we chose an `Int32` for our age is because BSON differentiates Int32 and Int64. Any regular Swift `Int` will be seen as `Int64`.
 
 As you also notice, we're not storing our password directly with the `~` operator. We're actually creating a BSON.Value (`.binary`) that we provide with a custom subtype. This subtype is `userDefined` to `0x80`.
+
+[[Let's use some more complex features|Intermediate-Document-usage]]
