@@ -2,4 +2,4 @@
 
 This Wiki is constructed to cover installing, basic usage and advanced usage.
 
-[First things first]()
+[[First things first|Installing-Setting-up-BSON]]
