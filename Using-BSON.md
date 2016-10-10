@@ -33,7 +33,7 @@ This looks pretty simple for now. So let's instantiate it:
 let user = User(uniqueIdentifier: ObjectId(), username: "Joannis", password: [0x00, 0x01, 0x02, 0x03, 0x04], age: 20, male: true, registrationDate: Date())
 ```
 
-Now suppose we're trying to write this User to a database (MongoDB). We'll need to convert the User Struct to a Document.
+Now suppose we're trying to write this User to a database (like MongoDB). We'll need to convert the User Struct to a Document.
 
 ```swift
 extension User {
