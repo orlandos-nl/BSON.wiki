@@ -36,7 +36,7 @@ import BSON
 var document: Document = [:]
 ```
 
-You'll probably notice that we explicitly declare the variable as a Document. We do this because BSON Documents are `DictionaryLiteralConvertible` and `ArrayLiteralConvertible` which allows our initialiser (`[:]`) to infer the type to a Document.
+You'll probably notice that we explicitly declare the variable as a Document. We do this because BSON Documents are `ExpressibleByDictionaryLiteral` and `ExpressibleByArrayLiteral` which allows our initialiser (`[:]`) to infer the type to a Document.
 
 This means that we can also declare it like this:
 
