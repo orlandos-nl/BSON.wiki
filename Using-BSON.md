@@ -54,6 +54,61 @@ Notice above that we are using a `prefix operator`, namely `~`. This is used to 
 
 The reason we chose an `Int32` for our age is because BSON differentiates Int32 and Int64. Any regular Swift `Int` will be seen as `Int64`.
 
-As you also notice, we're not storing our password directly with the `~` operator. We're actually creating a BSON.Value (`.binary`) that we provide with a custom subtype. This subtype is `userDefined` to `0x80`.
+As you also notice, we're not storing our password directly with the `~` operator. We're actually creating a BSON.Value (`.binary`) that we provide with a custom subtype. This subtype is custom, or `userDefined` to the type identifier of `0x80`.
+
+The next use case would be to serialize (part of) the `User` to a JSON API. We could do this by converting the Document to JSON.
+
+```swift
+user.document.makeExtendedJSON()
+```
+
+Our Extended JSON parser and serializer make use of MongoDB Extended JSON. Which is specially formatted JSON that supports keeping the type information of non-native JSON objects like `ObjectId`.
+
+If you were to convert a Document to a JSON String, and parse it again the result will be the same.
+
+```swift
+let special = true
+let document = ["my": "Str1ng", "number": .int32(3), "special": true]
+
+let json = document.makeExtendedJSON()
+
+let copyDocument = try Document(extendedJSON: json) // equal to "document"
+```
+
+Another use case of BSON would be to fetch a user's username from it's Document. This is especially useful when instantiating a Model or other object from BSON. Or when working with BSON Documents directly.
+
+To make this easy to use, we support subscripting `Document` in the same way you'd expect from an Array and/or Dictionary.
+
+We'll process the next example Document:
+
+```swift
+import Foundation
+
+let specialDocument: Document = [
+  "special": true,
+  "details": [
+    "first_name": "Bob",
+    "last_name": "Smith",
+    "age": 24
+  ],
+  "createDate": ~Date()
+]
+```
+
+```swift
+import Foundation
+
+struct SpecialObject {
+  let special: Bool
+  let firstName: String
+  let lastName: String
+  let age: Int
+  let created: Date
+
+  init(_ document: Document) {
+   // TODO: OpenKitten example code
+  }
+}
+```
 
 [[Let's use some more complex features|Intermediate-Document-usage]]
